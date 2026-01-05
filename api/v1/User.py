@@ -24,6 +24,19 @@ async def Index():
     except Exception as e:
         raise HTTPException(status_code = 500 ,detail= str(e))
     
+@router.get("/Moiz",response_model= list[user_Response] | None)
+async def Index():
+    try:
+        Data = await Get_data()
+        if Data:
+            return Data
+        raise ValueError("THE DATA IS EMPTY")
+    except HTTPException:
+        raise
+    except Exception as e:
+        raise HTTPException(status_code = 500 ,detail= str(e))
+    
+    
 @router.post("/Add_User",response_model= user_Response,status_code=201 )
 async def Add_User(Data:user):
     try:
