@@ -4,13 +4,11 @@ from Model.User import user_Response,user
 from memory.Db import Add_Data,Remove_Data,Get_data
 from fastapi import Request,Depends
 
-async def router_middleware(request: Request):
+async def admin_only(request: Request):
     if request.headers.get("UserType") != "Admin":
         raise HTTPException(status_code=403, detail="Forbidden")
 
-
-
-router = APIRouter(prefix = '/User',tags=["/User"],dependencies=[Depends(router_middleware)])
+router = APIRouter(prefix = '/User',tags=["/User"],dependencies=[Depends(admin_only)])
 
 ID = 1
 
